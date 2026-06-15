@@ -49,6 +49,23 @@ export async function deleteEvent(id, token) {
     return response;
 }
 
+export async function updateEvent(id, data, token) {
+    let response;
+    try {
+        if(token) {
+             jwt.verify(token, SECRETE_KEY);
+        }
+        if (data.name) {
+            data.embedding = generateEmbedding(data.name);
+        }
+        await Events.findOneAndUpdate({ _id: id }, data);
+        response = { code: 200, message: "Event updated successfully" };
+    } catch (e) {
+        response = { code: 500, message: e.message };
+    }
+    return response;
+}
+
 /**
  * Vector Search — Search events by semantic meaning.
  * Accepts a natural language query and returns events ranked by cosine similarity.

@@ -18,6 +18,12 @@ router.delete("/delete/:ID", async (req, res) => {
     res.json(response);
 });
 
+router.put("/update/:ID", async (req, res) => {
+    const { ID } = req.params;
+    const response = await eventService.updateEvent(ID, req.body, req.headers["token"]);
+    res.json(response);
+});
+
 // Vector Search endpoint
 router.get("/search", async (req, res) => {
     const query = req.query.q || '';

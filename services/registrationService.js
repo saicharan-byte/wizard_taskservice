@@ -58,3 +58,16 @@ export async function deleteRegistration(id, token) {
     }
     return response;
 }
+
+// Update Registration
+export async function updateRegistration(id, data, token) {
+    let response;
+    try {
+        const payload = jwt.verify(token, SECRETE_KEY);
+        await Registrations.findOneAndUpdate({ _id: id }, data);
+        response = { code: 200, message: "Registration updated successfully" };
+    } catch (e) {
+        response = { code: 500, message: e.message };
+    }
+    return response;
+}

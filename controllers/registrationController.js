@@ -28,4 +28,11 @@ router.delete("/delete/:ID", async (req, res) => {
     res.json(response);
 });
 
+// Update registration
+router.put("/update/:ID", async (req, res) => {
+    const { ID } = req.params;
+    const response = await registrationService.updateRegistration(ID, req.body, req.headers.token);
+    res.json(response);
+});
+
 export default router;
